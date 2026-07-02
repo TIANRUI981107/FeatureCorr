@@ -1,0 +1,125 @@
+project:
+  name: featurecorr-main-experiment
+  random_seed: 20260601
+
+data:
+  directory: data
+  derived_matrix: data.csv
+  expected_samples: 96
+  expected_operating_instances: 24
+  expected_cells_per_instance: 4
+  expected_images_per_sample: 120
+  expected_features: 156
+  static_groups:
+    color:
+      folder: S1_colorFeatures
+      expected_features: 50
+    texture:
+      folder: S1_textureFeatures
+      expected_features: 60
+    morph:
+      folder: S1_morphologicalFeatures
+      expected_features: 35
+  velocity:
+    folder: S1_velocityFeatures
+    features:
+      - Magnitude_Mean
+      - Magnitude_Median
+      - Magnitude_STD
+      - Magnitude_Skewness
+      - Magnitude_Kurtosis
+  stability:
+    folder: S1_stabilityFeatures
+    features:
+      - BurstBubble_Area_Mean
+      - BurstBubble_Area_Median
+      - BurstBubble_Area_STD
+      - BurstBubble_Area_Skew
+      - BurstBubble_Area_Kurtosis
+      - Total_Burst_Bubbles
+  feature_schema:
+    categories: [color, texture, morph, velocity, stability]
+    properties:
+      color: [GRAY, R, G, B, H, S, V, L, a, b]
+      texture: [Contrast, Correlation, Dissimilarity, Homogeneity, Energy]
+      morph: [Area, MajorAxis, MinorAxis, Eccentricity, Solidity, Extent, Perimeter]
+      velocity: [Magnitude]
+      stability: [BurstBubble_Area, Total_Burst_Bubbles]
+    descriptors: [Mean, Median, STD, Skewness, Kurtosis]
+
+validation:
+  group_column: operating_instance
+  outer_folds: 5
+  inner_folds: 3
+
+classes:
+  mapping: nearest_integer_half_up
+  labels: [10, 11, 12, 13, 14, 15, 16, 17]
+  expected_counts:
+    10: 3
+    11: 24
+    12: 13
+    13: 27
+    14: 15
+    15: 7
+    16: 4
+    17: 3
+
+correlation:
+  methods: [pearson, spearman, nmi]
+  nmi_max_bins: 8
+
+decorrelation:
+  primary_threshold: 0.80
+  threshold_grid: [0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 0.95, 0.99]
+  nmi_percentile_matches_threshold: true
+
+classification:
+  models: [MLR, SVM, RF, GBDT, MLP]
+  selection_metric: macro_f1
+  reported_metrics: [accuracy, macro_p, macro_r, macro_f1, adjacent_accuracy]
+  random_subset_repeats: 100
+  tuning_jobs: -1
+  model_settings:
+    MLR:
+      scale: true
+      fixed:
+        penalty: l2
+        solver: lbfgs
+        class_weight: balanced
+        max_iter: 2000
+      grid:
+        C: [0.01, 0.1, 1.0, 10.0]
+    SVM:
+      scale: true
+      fixed:
+        kernel: rbf
+        class_weight: balanced
+      grid:
+        C: [0.1, 1.0, 10.0, 100.0]
+        gamma: [scale, 0.01, 0.1, 1.0]
+    RF:
+      scale: false
+      fixed:
+        n_jobs: 1
+        class_weight: balanced
+      grid:
+        n_estimators: [200, 500]
+        max_depth: [null, 3, 5, 10]
+        min_samples_leaf: [1, 2, 4]
+        max_features: [sqrt, log2]
+    GBDT:
+      scale: false
+      fixed: {}
+      grid:
+        n_estimators: [100, 300, 500]
+        learning_rate: [0.01, 0.05, 0.1]
+        max_depth: [2, 3]
+    MLP:
+      scale: true
+      fixed:
+        max_iter: 500
+        early_stopping: true
+      grid:
+        hidden_layer_sizes: [[32], [64], [64, 32]]
+        alpha: [0.0001, 0.001, 0.01]

@@ -1,0 +1,50 @@
+# Raw data and generated outputs
+/data/*
+/results/
+!/data/README.md
+/runs/*
+!/runs/README.md
+/.local/
+/.worktrees/
+/manuscript/
+
+# Local manuscript/revision planning
+/*-PLAN.md
+AGENTS.md
+
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.matplotlib/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# R session and project artifacts
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# MATLAB generated files
+*.asv
+*.m~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+~$*
+
+# Editors
+/.vscode/
+/.idea/

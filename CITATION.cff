@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "FeatureCorr: Froth-feature correlation and decorrelation experiments"
+type: software
+authors:
+  - name: "Tian"
+license: MIT
+keywords:
+  - coal flotation
+  - froth imaging
+  - feature correlation
+  - feature decorrelation
+  - ash determination
+  - reproducible experiments
